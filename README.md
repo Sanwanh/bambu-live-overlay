@@ -2,54 +2,40 @@
 
 [![skills.sh](https://skills.sh/b/Sanwanh/bambu-live-overlay)](https://skills.sh/Sanwanh/bambu-live-overlay)
 
-An Agent Skill that sets up a local, automatically updating Bambu Lab printer-status card in OBS for YouTube and other live streams.
+透過 OBS 和 YouTube 直播 Bambu Lab 列印畫面，並即時顯示列印狀態。這個儲存庫包含 **Print Desk 四機工作台**和**單機 OBS 疊圖技能**。
 
-It reads the printer's LAN MQTT status, renders a transparent browser overlay, helps configure the Bambu Studio virtual camera, and verifies the result from printer to streaming preview.
+## Print Desk 四機直播
 
-## Print Desk 列印工作台
+Print Desk 提供列印申請與排程管理，並集中顯示 P1S、X1 Carbon、H2S、P2S 的相機、列印狀態、進度、預估剩餘時間及耗材。OBS 可用同一個畫面向 YouTube 推流，也可為個別機台建立場景。
 
-同一個儲存庫也提供 [Print Desk](print-desk/README.md)，包含帳號與列印申請管理、四機相機、列印進度、剩餘時間及 OBS 線上監看。第一次在其他電腦安裝，請從 [macOS、Windows、Linux 部署指南](print-desk/docs/deploy.md) 開始。
+![目前的 OBS 四機總覽。P2S 有影像，其餘相機顯示未連線](assets/screenshots/print-desk-obs-overview.png)
 
-## Usage screenshot
+上圖擷取自目前 OBS 的四機總覽。截圖時 P2S 有影像，其餘三台相機顯示未連線。
 
-![OBS showing the Bambu camera with a live printer-status overlay](assets/screenshots/obs-overlay-live.png)
+- 登入工作台後，按「觀看直播」開啟四機總覽。有 YouTube 場次時，可在站內播放或按「在 YouTube 觀看」。[工作台與 YouTube 觀看說明](print-desk/docs/live.md#觀眾如何觀看)
+- 要開播，可在 OBS 加入瀏覽器來源、選擇 YouTube 場次，並設定工作台自動跟隨場次或使用備用網址。[OBS 與 YouTube 直播指南](print-desk/docs/live.md)
+- 換電腦時，可依指南建立管理員、連接機台和相機，以及設定背景服務。[macOS、Windows、Linux 部署指南](print-desk/docs/deploy.md)
 
-The status card sits above the Bambu camera source and updates the job name, state, percentage, layer count, remaining time, nozzle temperature, and bed temperature. The displayed language follows the installed overlay version and can be customized.
+## 單機 OBS 疊圖技能
 
-## Install the Skill
+技能從印表機的區網 MQTT 讀取狀態，產生透明的 OBS 瀏覽器疊圖。疊圖顯示列印工作名稱、狀態、進度、層數、剩餘時間、噴嘴與熱床溫度。
 
 ```bash
 npx skills add Sanwanh/bambu-live-overlay
 ```
 
-Then invoke it in a compatible agent:
+在支援技能的助理中輸入「使用 `$bambu-live-overlay`，把我的 Bambu Lab 列印狀態加到 OBS」。macOS 提供登入後自動執行的安裝方式，Windows 和 Linux 可執行 Python 版。[各平台設定](references/platforms.md)
 
-```text
-Use $bambu-live-overlay to add my Bambu Lab printer status to OBS.
-```
+<details>
+<summary>單機 OBS 疊圖畫面</summary>
 
-## What the overlay shows
+![單台印表機的 OBS 相機與即時列印狀態疊圖](assets/screenshots/obs-overlay-live.png)
 
-- Print job and state
-- Percentage and progress bar
-- Current and total layers
-- Remaining time
-- Nozzle and bed temperatures
+</details>
 
-## Supported setup
+請把機台存取碼、YouTube 串流金鑰及資料庫留在部署主機。單機技能以區網連到印表機的 MQTT `8883`，此連接埠供區網使用。[單機 OBS 與 YouTube 設定](references/obs-youtube.md)
 
-- macOS: automated background-service installer
-- Windows and Linux: portable Python runtime with manual/service guidance
-- OBS Browser Source: transparent 900×160 card
-- Bambu Studio local/LAN access: no Bambu Cloud credential upload
-
-## Security
-
-The repository contains no printer serials, access codes, stream keys, account data, or fixed private-network addresses. The runtime reads the Bambu Studio local access code only on the user's computer and connects directly to the printer over the local network.
-
-Review the Skill and scripts before installing. Do not expose Bambu MQTT port `8883` to the public internet.
-
-## License
+## 授權
 
 MIT
 
