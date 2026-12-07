@@ -1,0 +1,23 @@
+{
+  "name": "print-desk",
+  "version": "1.4.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env lan/server.mjs",
+    "accounts": "node --env-file-if-exists=.env lan/accounts.mjs",
+    "machines": "node --env-file-if-exists=.env lan/machines.mjs",
+    "macos": "node scripts/macos-service.mjs",
+    "build:viewer": "node scripts/build-viewer.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.3",
+    "three": "0.187.0"
+  },
+  "dependencies": {
+    "mqtt": "5.16.1"
+  }
+}

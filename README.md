@@ -6,6 +6,10 @@ An Agent Skill that sets up a local, automatically updating Bambu Lab printer-st
 
 It reads the printer's LAN MQTT status, renders a transparent browser overlay, helps configure the Bambu Studio virtual camera, and verifies the result from printer to streaming preview.
 
+## Print Desk 列印工作台
+
+同一個儲存庫也提供 [Print Desk](print-desk/README.md)，包含帳號與列印申請管理、四機相機、列印進度、剩餘時間及 OBS 線上監看。第一次在其他電腦安裝，請從 [macOS、Windows、Linux 部署指南](print-desk/docs/deploy.md) 開始。
+
 ## Usage screenshot
 
 ![OBS showing the Bambu camera with a live printer-status overlay](assets/screenshots/obs-overlay-live.png)

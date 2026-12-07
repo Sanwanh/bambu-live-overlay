@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796036242140,
+      "tag": "0000_print_desk_bridge",
+      "breakpoints": true
+    }
+  ]
+}
